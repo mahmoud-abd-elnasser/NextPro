@@ -1,13 +1,12 @@
 import { mutation, query } from "./_generated/server";
 import { ConvexError, v } from "convex/values";
 import { authComponent } from "./betterAuth/auth";
-import { promise } from "zod";
 
 export const createPost = mutation({
   args: {
     title: v.string(),
     body: v.string(),
-    imageStorageId: v.id("_storage"),
+    imageStorageId: v.optional(v.id("_storage")),
   },
   handler: async (ctx, args) => {
     const user = await authComponent.safeGetAuthUser(ctx);
@@ -18,7 +17,7 @@ export const createPost = mutation({
       body: args.body,
       title: args.title,
       authorId: user._id,
-      imageStorageId: args.imageStorageId,
+      ...(args.imageStorageId ? { imageStorageId: args.imageStorageId } : {}),
     });
     return blogArticle;
   },

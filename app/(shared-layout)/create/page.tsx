@@ -115,7 +115,7 @@ const CreateRoute = () => {
                 control={form.control}
                 render={({ field, fieldState }) => (
                   <Field>
-                    <FieldLabel>Image</FieldLabel>
+                    <FieldLabel>Image (optional)</FieldLabel>
                     <Input
                       aria-invalid={fieldState.invalid}
                       type="file"
