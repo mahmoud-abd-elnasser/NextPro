@@ -1,0 +1,21 @@
+.agents/skills/
+.claude/skills/
+convex/_generated/
+example/convex/_generated/
+
+# Dependencies and generated build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+dist/
+
+# Generated files and local data
+next-env.d.ts
+*.tsbuildinfo
+*.lock
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+.env*
